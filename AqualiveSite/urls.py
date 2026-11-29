@@ -15,6 +15,7 @@ urlpatterns = [
     path('artist/', include('artist.urls')),
     path('blog/',include('blog.urls')),
     path('gaidline/', include('gaidline.urls')),
+    path('beginner/', include('beginner.urls')),
     path('',indexView, name='indexview'),
 
 ]

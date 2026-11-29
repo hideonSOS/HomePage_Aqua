@@ -1,0 +1,109 @@
+{% extends 'template.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'beginner/css/beginner.css' %}?v={% now 'U' %}">
+{% endblock %}
+
+{% block content %}
+<div class="beginner-wrapper">
+
+  <div class="b-header b-fade">
+    <h1 class="b-title">初心者コーナー</h1>
+    <p class="b-lead">はじめてボートレースを観る方へ。<br>まずはここだけ押さえれば、アクアライブステーションがもっと楽しくなります。</p>
+  </div>
+
+  <!-- 1. ボートレースとは -->
+  <section class="b-section b-fade" id="basic">
+    <h2 class="b-section-title"><span class="b-step">STEP 1</span>ボートレースってどんな競技？</h2>
+    <div class="b-card-grid">
+      <div class="b-card">
+        <div class="b-card-num">6</div>
+        <p class="b-card-label">艇で競う</p>
+        <p class="b-card-text">1レースは6艇（6人）で着順を争います。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-card-num">3</div>
+        <p class="b-card-label">周回</p>
+        <p class="b-card-text">1周600mのコースを3周、合計1800mで勝負します。</p>
+      </div>
+      <div class="b-card">
+        <div class="b-card-num">0</div>
+        <p class="b-card-label">秒ちょうどでスタート</p>
+        <p class="b-card-text">走りながら時計の0秒に合わせてラインを通過する「フライングスタート」方式です。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 艇番と色 -->
+  <section class="b-section b-fade" id="color">
+    <h2 class="b-section-title"><span class="b-step">STEP 2</span>艇番と色を覚えよう</h2>
+    <p class="b-text">ボートとユニフォームの色は艇番ごとに決まっています。実況や画面ではこの色で見分けます。</p>
+    <ul class="b-boat-list">
+      <li><span class="b-boat c1">1</span>白</li>
+      <li><span class="b-boat c2">2</span>黒</li>
+      <li><span class="b-boat c3">3</span>赤</li>
+      <li><span class="b-boat c4">4</span>青</li>
+      <li><span class="b-boat c5">5</span>黄</li>
+      <li><span class="b-boat c6">6</span>緑</li>
+    </ul>
+    <p class="b-note">内側のコース（1コース）ほど最初のターンで有利になりやすく、1号艇がよく勝つのがボートレースの特徴です。</p>
+  </section>
+
+  <!-- 3. 舟券の種類 -->
+  <section class="b-section b-fade" id="ticket">
+    <h2 class="b-section-title"><span class="b-step">STEP 3</span>舟券（ふなけん）の種類</h2>
+    <p class="b-text">舟券は100円から買えます。はじめは当てやすい券種から試してみましょう。</p>
+    <div class="b-table-wrap">
+      <table class="b-table">
+        <thead>
+          <tr><th>券種</th><th>当たりの条件</th><th>難しさ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>単勝</td><td>1着の艇を当てる</td><td>★★☆☆☆</td></tr>
+          <tr><td>複勝</td><td>2着までに入る艇を当てる</td><td>★☆☆☆☆</td></tr>
+          <tr><td>2連単</td><td>1着・2着を着順どおりに当てる</td><td>★★★☆☆</td></tr>
+          <tr><td>2連複</td><td>1着・2着の組み合わせを当てる（順不同）</td><td>★★☆☆☆</td></tr>
+          <tr><td>拡連複</td><td>3着までに入る2艇を当てる（順不同）</td><td>★★☆☆☆</td></tr>
+          <tr><td>3連単</td><td>1着・2着・3着を着順どおりに当てる</td><td>★★★★★</td></tr>
+          <tr><td>3連複</td><td>1〜3着の組み合わせを当てる（順不同）</td><td>★★★★☆</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 決まり手 -->
+  <section class="b-section b-fade" id="kimarite">
+    <h2 class="b-section-title"><span class="b-step">STEP 4</span>よく聞く「決まり手」</h2>
+    <p class="b-text">1着になった艇がどうやって勝ったかを表す言葉です。解説でよく出てきます。</p>
+    <dl class="b-term-list">
+      <div class="b-term"><dt>逃げ</dt><dd>1コースの艇が、最初のターンで先頭に立ってそのまま勝つ。</dd></div>
+      <div class="b-term"><dt>差し</dt><dd>先にターンした艇の内側をすくって抜け出す。</dd></div>
+      <div class="b-term"><dt>まくり</dt><dd>外側から内側の艇を一気に抜き去る。</dd></div>
+      <div class="b-term"><dt>まくり差し</dt><dd>外から回り込みつつ、内側の隙間を突いて抜け出す。</dd></div>
+      <div class="b-term"><dt>抜き</dt><dd>最初のターン以降に、前の艇を追い抜いて勝つ。</dd></div>
+      <div class="b-term"><dt>恵まれ</dt><dd>先頭艇の転覆や失格などで1着になる。</dd></div>
+    </dl>
+  </section>
+
+  <!-- 5. アクアライブの楽しみ方 -->
+  <section class="b-section b-fade" id="howto">
+    <h2 class="b-section-title"><span class="b-step">STEP 5</span>アクアライブステーションの楽しみ方</h2>
+    <ol class="b-flow">
+      <li><strong>スケジュールをチェック</strong><span>トップページで今日の出演者を確認。</span></li>
+      <li><strong>展示解説を聞く</strong><span>元ボートレーサーが展示の気配を解説します。</span></li>
+      <li><strong>予想を立てる</strong><span>まずは1号艇を軸に、2連複や拡連複から。</span></li>
+      <li><strong>レースを観戦</strong><span>色で艇を追いかけながら楽しみましょう。</span></li>
+    </ol>
+    <div class="b-links">
+      <a class="b-btn" href="/#schedule1">出演者スケジュールを見る</a>
+      <a class="b-btn b-btn-sub" href="{% url 'gaidline:gaidline' %}">番組説明を見る</a>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'beginner/js/beginner.js' %}"></script>
+{% endblock %}

@@ -4,6 +4,7 @@ CATEGORY_MAP = [
     ('/blog/',       'ブログ'),
     ('/gaidline/',   '番組説明'),
     ('/room/',       '住之江ゼミナール'),
+    ('/beginner/',   '初心者コーナー'),
     ('/artist/',     '出演者イラスト'),
     ('/history/',    '沿革'),
     ('/input_page/', '開発者ページ'),

@@ -36,6 +36,7 @@ INSTALLED_APPS = [
     'history',
     'blog',
     'gaidline',
+    'beginner',
 ]
 
 MIDDLEWARE = [

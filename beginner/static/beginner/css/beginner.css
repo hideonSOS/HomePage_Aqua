@@ -1,0 +1,245 @@
+/* =========================================
+   初心者コーナー
+   ========================================= */
+.beginner-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  min-width: 320px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 80vh;
+  box-sizing: border-box;
+}
+
+/* フェードイン（スクロール連動） */
+.b-fade {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s ease, transform 0.75s ease;
+}
+.b-fade.b-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* タイトル */
+.b-header {
+  text-align: center;
+  margin-top: 70px;
+  margin-bottom: 30px;
+}
+.b-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0055ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.b-title::before,
+.b-title::after {
+  content: '';
+  height: 3px;
+  width: 60px;
+  border-radius: 3px;
+  background: linear-gradient(to right, transparent, #00bfff);
+}
+.b-title::after {
+  background: linear-gradient(to left, transparent, #00bfff);
+}
+.b-lead {
+  color: #444;
+  line-height: 1.8;
+}
+
+/* セクション */
+.b-section {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 85, 255, 0.08);
+  padding: 28px 24px;
+  margin: 0 0 32px;
+}
+.b-section-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1a2b4c;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.b-step {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #0055ff, #00bfff);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.b-text { color: #333; line-height: 1.8; margin: 0 0 16px; }
+.b-note {
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  background: #eef6ff;
+  border-left: 4px solid #00bfff;
+  border-radius: 6px;
+  color: #1a2b4c;
+  line-height: 1.7;
+}
+
+/* STEP1 カード */
+.b-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.b-card {
+  text-align: center;
+  background: #f5f9ff;
+  border-radius: 12px;
+  padding: 20px 14px;
+}
+.b-card-num {
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: #0055ff;
+  line-height: 1;
+}
+.b-card-label { font-weight: 700; margin: 6px 0 8px; color: #1a2b4c; }
+.b-card-text { font-size: 0.9rem; color: #555; line-height: 1.6; margin: 0; }
+
+/* STEP2 艇番カラー */
+.b-boat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+.b-boat-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: #333;
+}
+.b-boat {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 900;
+  border: 2px solid #ccc;
+}
+.c1 { background: #fff;    color: #000; }
+.c2 { background: #000;    color: #fff; border-color: #000; }
+.c3 { background: #e60012; color: #fff; border-color: #e60012; }
+.c4 { background: #0068b7; color: #fff; border-color: #0068b7; }
+.c5 { background: #ffe100; color: #000; border-color: #e6c800; }
+.c6 { background: #00a040; color: #fff; border-color: #00a040; }
+
+/* STEP3 表 */
+.b-table-wrap { overflow-x: auto; }
+.b-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+}
+.b-table th,
+.b-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3ebf7;
+  text-align: left;
+}
+.b-table th {
+  background: #0055ff;
+  color: #fff;
+  font-weight: 700;
+}
+.b-table td:first-child { font-weight: 700; color: #0055ff; white-space: nowrap; }
+.b-table td:last-child { color: #f5a400; white-space: nowrap; letter-spacing: 1px; }
+.b-table tbody tr:nth-child(even) { background: #f7faff; }
+
+/* STEP4 用語 */
+.b-term-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 0;
+}
+.b-term {
+  background: #f5f9ff;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.b-term dt { font-weight: 800; color: #0055ff; margin-bottom: 4px; }
+.b-term dd { margin: 0; color: #444; line-height: 1.6; font-size: 0.95rem; }
+
+/* STEP5 流れ */
+.b-flow {
+  list-style: none;
+  counter-reset: flow;
+  padding: 0;
+  margin: 0 0 20px;
+}
+.b-flow li {
+  counter-increment: flow;
+  position: relative;
+  padding: 12px 12px 12px 56px;
+  margin-bottom: 10px;
+  background: #f5f9ff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.b-flow li::before {
+  content: counter(flow);
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0055ff, #00bfff);
+  color: #fff;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.b-flow strong { color: #1a2b4c; }
+.b-flow span { color: #555; font-size: 0.95rem; }
+
+.b-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.b-btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0055ff, #00bfff);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.b-btn:hover { opacity: 0.85; }
+.b-btn-sub { background: #fff; color: #0055ff; border: 2px solid #0055ff; }
+
+/* スマホ */
+@media (max-width: 768px) {
+  .b-title { font-size: 1.5rem; gap: 12px; }
+  .b-title::before, .b-title::after { width: 30px; }
+  .b-section { padding: 22px 16px; }
+  .b-card-grid { grid-template-columns: 1fr; }
+  .b-boat-list { grid-template-columns: repeat(3, 1fr); }
+  .b-term-list { grid-template-columns: 1fr; }
+}
