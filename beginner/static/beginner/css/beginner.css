@@ -234,6 +234,79 @@
 .b-btn:hover { opacity: 0.85; }
 .b-btn-sub { background: #fff; color: #0055ff; border: 2px solid #0055ff; }
 
+/* ページ内スクロール（ナビ・切替ボタンから） */
+html { scroll-behavior: smooth; }
+
+/* カテゴリ切替ボタン */
+.b-switch {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 0 0 40px;
+}
+.b-switch-btn {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 2px solid #0055ff;
+  color: #0055ff;
+  background: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.b-switch-btn:hover { background: #0055ff; color: #fff; }
+
+/* カテゴリ見出し */
+.b-category {
+  text-align: center;
+  margin: 20px 0 24px;
+  scroll-margin-top: 80px;
+}
+.b-category-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.b-category-title .jp { font-size: 1.6rem; font-weight: 800; color: #1a2b4c; }
+.b-category-title .en { font-size: 0.85rem; letter-spacing: 3px; color: #00bfff; font-weight: 700; text-transform: uppercase; }
+.b-category-title::after {
+  content: '';
+  width: 50px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0055ff, #00bfff);
+}
+#movie.b-category { margin-top: 60px; }
+
+/* YouTube */
+.b-youtube {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  background: #000;
+}
+.b-youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.b-youtube-soon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0055ff, #00bfff);
+}
+.b-youtube-soon p { color: #fff; font-weight: 700; font-size: 1.2rem; margin: 0; }
+
 /* スマホ */
 @media (max-width: 768px) {
   .b-title { font-size: 1.5rem; gap: 12px; }

@@ -13,9 +13,19 @@
     <p class="b-lead">はじめてボートレースを観る方へ。<br>まずはここだけ押さえれば、アクアライブステーションがもっと楽しくなります。</p>
   </div>
 
+  <nav class="b-switch b-fade" aria-label="カテゴリ選択">
+    <a class="b-switch-btn" href="#basics">ボートレースの基礎</a>
+    <a class="b-switch-btn" href="#movie">動画コーナー</a>
+  </nav>
+
+  <!-- ===== カテゴリ1: ボートレースの基礎（STEP1〜4） ===== -->
+  <div class="b-category b-fade" id="basics">
+    <h2 class="b-category-title"><span class="jp">ボートレースの基礎</span><span class="en">Basics</span></h2>
+  </div>
+
   <!-- 1. ボートレースとは -->
   <section class="b-section b-fade" id="basic">
-    <h2 class="b-section-title"><span class="b-step">STEP 1</span>ボートレースってどんな競技？</h2>
+    <h3 class="b-section-title"><span class="b-step">STEP 1</span>ボートレースってどんな競技？</h3>
     <div class="b-card-grid">
       <div class="b-card">
         <div class="b-card-num">6</div>
@@ -37,7 +47,7 @@
 
   <!-- 2. 艇番と色 -->
   <section class="b-section b-fade" id="color">
-    <h2 class="b-section-title"><span class="b-step">STEP 2</span>艇番と色を覚えよう</h2>
+    <h3 class="b-section-title"><span class="b-step">STEP 2</span>艇番と色を覚えよう</h3>
     <p class="b-text">ボートとユニフォームの色は艇番ごとに決まっています。実況や画面ではこの色で見分けます。</p>
     <ul class="b-boat-list">
       <li><span class="b-boat c1">1</span>白</li>
@@ -52,7 +62,7 @@
 
   <!-- 3. 舟券の種類 -->
   <section class="b-section b-fade" id="ticket">
-    <h2 class="b-section-title"><span class="b-step">STEP 3</span>舟券（ふなけん）の種類</h2>
+    <h3 class="b-section-title"><span class="b-step">STEP 3</span>舟券（ふなけん）の種類</h3>
     <p class="b-text">舟券は100円から買えます。はじめは当てやすい券種から試してみましょう。</p>
     <div class="b-table-wrap">
       <table class="b-table">
@@ -74,7 +84,7 @@
 
   <!-- 4. 決まり手 -->
   <section class="b-section b-fade" id="kimarite">
-    <h2 class="b-section-title"><span class="b-step">STEP 4</span>よく聞く「決まり手」</h2>
+    <h3 class="b-section-title"><span class="b-step">STEP 4</span>よく聞く「決まり手」</h3>
     <p class="b-text">1着になった艇がどうやって勝ったかを表す言葉です。解説でよく出てきます。</p>
     <dl class="b-term-list">
       <div class="b-term"><dt>逃げ</dt><dd>1コースの艇が、最初のターンで先頭に立ってそのまま勝つ。</dd></div>
@@ -86,19 +96,20 @@
     </dl>
   </section>
 
-  <!-- 5. アクアライブの楽しみ方 -->
-  <section class="b-section b-fade" id="howto">
-    <h2 class="b-section-title"><span class="b-step">STEP 5</span>アクアライブステーションの楽しみ方</h2>
-    <ol class="b-flow">
-      <li><strong>スケジュールをチェック</strong><span>トップページで今日の出演者を確認。</span></li>
-      <li><strong>展示解説を聞く</strong><span>元ボートレーサーが展示の気配を解説します。</span></li>
-      <li><strong>予想を立てる</strong><span>まずは1号艇を軸に、2連複や拡連複から。</span></li>
-      <li><strong>レースを観戦</strong><span>色で艇を追いかけながら楽しみましょう。</span></li>
-    </ol>
-    <div class="b-links">
-      <a class="b-btn" href="/#schedule1">出演者スケジュールを見る</a>
-      <a class="b-btn b-btn-sub" href="{% url 'gaidline:gaidline' %}">番組説明を見る</a>
+  <!-- ===== カテゴリ2: 動画コーナー ===== -->
+  <div class="b-category b-fade" id="movie">
+    <h2 class="b-category-title"><span class="jp">動画コーナー</span><span class="en">Movie</span></h2>
+  </div>
+
+  <section class="b-section b-fade">
+    {% comment %} 動画URLが決まったら下の b-youtube-soon を置き換える
+    <div class="b-youtube">
+      <iframe src="https://www.youtube.com/embed/VIDEO_ID" title="初心者向け解説動画" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
+    {% endcomment %}
+    <div class="b-youtube b-youtube-soon"><p>動画は準備中です</p></div>
   </section>
 
 </div>
