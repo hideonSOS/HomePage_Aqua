@@ -59,6 +59,7 @@ class Blog(models.Model):
     image = models.ImageField(upload_to='blog_photos/', verbose_name="投稿画像")
     # 表示用の縮小版（保存時に自動生成。元画像はそのまま）
     display_image = models.ImageField(upload_to='blog_photos/display/', blank=True, editable=False, verbose_name="表示用画像")
+    display_small = models.ImageField(upload_to='blog_photos/display/', blank=True, editable=False, verbose_name="表示用画像(小)")
     
     # 日付フィールド：デフォルトで現在の投稿時刻が入る
     post_date = models.DateField(default=timezone.now, verbose_name="投稿日")
@@ -77,19 +78,34 @@ class Blog(models.Model):
             return self.display_image.url
         return self.image.url if self.image else ''
 
+    @property
+    def display_srcset(self):
+        """<img srcset> 用。小(800px)と大(1600px)をブラウザに選ばせる。"""
+        parts = []
+        if self.display_small:
+            parts.append(f"{self.display_small.url} {self.display_small.width}w")
+        if self.display_image:
+            parts.append(f"{self.display_image.url} {self.display_image.width}w")
+        return ", ".join(parts)
+
     def save(self, *args, **kwargs):
         # 新規投稿 or 画像差し替えのときだけ表示用画像を作り直す
         image_changed = True
         if self.pk:
             old = Blog.objects.filter(pk=self.pk).only('image').first()
             image_changed = (old is None) or (old.image.name != self.image.name)
-        if self.image and (image_changed or not self.display_image):
-            from .image_utils import build_display_image
+        if self.image and (image_changed or not self.display_image or not self.display_small):
+            from .image_utils import build_display_image, SMALL_MAX_SIDE
             try:
-                name, content = build_display_image(self.image)
-                if self.display_image:
-                    self.display_image.delete(save=False)
-                self.display_image.save(name, content, save=False)
+                for field, size, suffix in ((self.display_image, None, 'display'),
+                                            (self.display_small, SMALL_MAX_SIDE, 'small')):
+                    if size:
+                        name, content = build_display_image(self.image, max_side=size, suffix=suffix)
+                    else:
+                        name, content = build_display_image(self.image)
+                    if field:
+                        field.delete(save=False)
+                    field.save(name, content, save=False)
             except Exception:
                 # 生成に失敗しても投稿自体は保存する（元画像で表示される）
                 pass

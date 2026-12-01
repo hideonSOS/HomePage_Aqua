@@ -20,7 +20,7 @@
         <div class="timeline">
             {% for post in posts %}
             <article class="blog-card">
-                {% if post.image %}<img src="{{ post.display_url }}" class="post-image" loading="lazy">{% endif %}
+                {% if post.image %}<img src="{{ post.display_url }}"{% if post.display_srcset %} srcset="{{ post.display_srcset }}" sizes="(max-width: 400px) 100vw, 370px"{% endif %} class="post-image" loading="lazy">{% endif %}
                 <div class="post-content">
                     <span class="post-date">{{ post.post_date|date:"Y.m.d" }}</span>
                     <p class="post-description">{{ post.description }}</p>
