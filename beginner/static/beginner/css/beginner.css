@@ -309,6 +309,51 @@ html { scroll-behavior: smooth; }
 }
 .b-youtube-soon p { color: #fff; font-weight: 700; font-size: 1.2rem; margin: 0; }
 
+/* 動画タイトル: 忍者の巻物風 */
+.b-scroll {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 14px 14px;   /* 左の軸の分だけ内側へ */
+  padding: 0;
+  font-weight: normal;
+}
+.b-scroll-paper {
+  display: inline-block;
+  padding: 10px 34px;
+  font-family: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #3b2412;
+  background:
+    linear-gradient(180deg, rgba(120, 80, 30, 0.18), transparent 18%, transparent 82%, rgba(120, 80, 30, 0.18)),
+    #f3e2bc;
+  border-top: 3px solid #8b1e1e;     /* 上下の朱色の縁 */
+  border-bottom: 3px solid #8b1e1e;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+/* 左右の巻き軸 */
+.b-scroll::before,
+.b-scroll::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 14px;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #3a2210, #7a4a22 45%, #3a2210);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+.b-scroll::before { left: -10px; }
+.b-scroll::after  { right: -10px; }
+
+/* 動画の説明文 */
+.b-movie-desc {
+  margin: 14px 0 0;
+  color: #333;
+  line-height: 1.9;
+}
+
 /* スマホ */
 @media (max-width: 768px) {
   .b-title { font-size: 1.5rem; gap: 12px; }
@@ -317,4 +362,5 @@ html { scroll-behavior: smooth; }
   .b-card-grid { grid-template-columns: 1fr; }
   .b-boat-list { grid-template-columns: repeat(3, 1fr); }
   .b-term-list { grid-template-columns: 1fr; }
+  .b-scroll-paper { font-size: 1.05rem; padding: 8px 24px; }
 }
