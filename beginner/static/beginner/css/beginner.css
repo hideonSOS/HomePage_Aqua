@@ -362,5 +362,16 @@ html { scroll-behavior: smooth; }
   .b-card-grid { grid-template-columns: 1fr; }
   .b-boat-list { grid-template-columns: repeat(3, 1fr); }
   .b-term-list { grid-template-columns: 1fr; }
-  .b-scroll-paper { font-size: 1.05rem; padding: 8px 24px; }
+  .b-scroll { margin: 0 0 10px 10px; }
+  .b-scroll-paper {
+    font-size: 0.85rem;
+    padding: 5px 16px;
+    letter-spacing: 0.08em;
+    border-top-width: 2px;
+    border-bottom-width: 2px;
+  }
+  .b-scroll::before,
+  .b-scroll::after { width: 9px; top: -4px; bottom: -4px; }
+  .b-scroll::before { left: -6px; }
+  .b-scroll::after  { right: -6px; }
 }
