@@ -102,12 +102,15 @@
   </div>
 
   <section class="b-movie b-fade">
-    <div class="b-youtube" id="b-player-wrap">
-      <div id="b-player" data-video-id="zlLoVV1OiSQ"></div>
-      <!-- 透明カバー: YouTube側のUIをホバーで出さないため。クリック=再生/停止、ダブルクリック=全画面 -->
-      <button type="button" class="b-player-cover is-paused" id="b-player-cover" aria-label="再生 / 停止">
-        <span class="b-player-icon" aria-hidden="true"></span>
-      </button>
+    <div class="b-youtube">
+      <iframe
+        src="https://www.youtube.com/embed/zlLoVV1OiSQ?loop=1&playlist=zlLoVV1OiSQ"
+        title="初心者向け解説動画"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
     </div>
   </section>
 
