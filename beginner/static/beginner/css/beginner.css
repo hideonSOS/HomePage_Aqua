@@ -285,8 +285,25 @@ html { scroll-behavior: smooth; }
 /* YouTube */
 /* 動画は白カードの余白・枠なしで幅いっぱいに表示 */
 .b-movie {
-  margin: 0 0 32px;
+  margin: 0 0 56px;
   padding: 0;
+}
+/* 動画と動画の境界: 上に区切り線＋中央の飾り */
+.b-movie + .b-movie {
+  position: relative;
+  padding-top: 56px;
+  border-top: 2px solid #d6e4ff;
+}
+.b-movie + .b-movie::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  transform: rotate(45deg);
+  background: linear-gradient(135deg, #0055ff, #00bfff);
 }
 .b-youtube {
   position: relative;
@@ -313,7 +330,7 @@ html { scroll-behavior: smooth; }
 .b-scroll {
   position: relative;
   display: inline-block;
-  margin: 0 0 14px 14px;   /* 左の軸の分だけ内側へ */
+  margin: 0 0 22px 14px;   /* 下: 動画との間隔 / 左: 軸の分だけ内側へ */
   padding: 0;
   font-weight: normal;
 }
@@ -349,7 +366,7 @@ html { scroll-behavior: smooth; }
 
 /* 動画の説明文 */
 .b-movie-desc {
-  margin: 14px 0 0;
+  margin: 22px 0 0;
   color: #333;
   line-height: 1.9;
 }
@@ -362,7 +379,10 @@ html { scroll-behavior: smooth; }
   .b-card-grid { grid-template-columns: 1fr; }
   .b-boat-list { grid-template-columns: repeat(3, 1fr); }
   .b-term-list { grid-template-columns: 1fr; }
-  .b-scroll { margin: 0 0 10px 10px; }
+  .b-scroll { margin: 0 0 16px 10px; }
+  .b-movie-desc { margin-top: 16px; }
+  .b-movie { margin-bottom: 44px; }
+  .b-movie + .b-movie { padding-top: 44px; }
   .b-scroll-paper {
     font-size: 0.85rem;
     padding: 5px 16px;
