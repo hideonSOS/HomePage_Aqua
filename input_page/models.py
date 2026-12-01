@@ -57,6 +57,8 @@ class YouTubeLive(models.Model):
 class Blog(models.Model):
      # 画像フィールド：upload_toで保存先フォルダを指定
     image = models.ImageField(upload_to='blog_photos/', verbose_name="投稿画像")
+    # 表示用の縮小版（保存時に自動生成。元画像はそのまま）
+    display_image = models.ImageField(upload_to='blog_photos/display/', blank=True, editable=False, verbose_name="表示用画像")
     
     # 日付フィールド：デフォルトで現在の投稿時刻が入る
     post_date = models.DateField(default=timezone.now, verbose_name="投稿日")
@@ -67,6 +69,31 @@ class Blog(models.Model):
     # 管理画面で見やすくするための設定
     def __str__(self):
         return f"{self.post_date} の投稿"
+
+    @property
+    def display_url(self):
+        """表示用画像があればそのURL、なければ元画像のURL。"""
+        if self.display_image:
+            return self.display_image.url
+        return self.image.url if self.image else ''
+
+    def save(self, *args, **kwargs):
+        # 新規投稿 or 画像差し替えのときだけ表示用画像を作り直す
+        image_changed = True
+        if self.pk:
+            old = Blog.objects.filter(pk=self.pk).only('image').first()
+            image_changed = (old is None) or (old.image.name != self.image.name)
+        if self.image and (image_changed or not self.display_image):
+            from .image_utils import build_display_image
+            try:
+                name, content = build_display_image(self.image)
+                if self.display_image:
+                    self.display_image.delete(save=False)
+                self.display_image.save(name, content, save=False)
+            except Exception:
+                # 生成に失敗しても投稿自体は保存する（元画像で表示される）
+                pass
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = "ブログ投稿"
