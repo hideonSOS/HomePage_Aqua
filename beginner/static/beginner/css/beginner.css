@@ -283,13 +283,15 @@ html { scroll-behavior: smooth; }
 #movie.b-category { margin-top: 60px; }
 
 /* YouTube */
+/* 動画は白カードの余白・枠なしで幅いっぱいに表示 */
+.b-movie {
+  margin: 0 0 32px;
+  padding: 0;
+}
 .b-youtube {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
   background: #000;
 }
 .b-youtube iframe {
