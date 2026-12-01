@@ -101,41 +101,24 @@
     <h2 class="b-category-title"><span class="jp">動画コーナー</span><span class="en">Movie</span></h2>
   </div>
 
+  {% for v in videos %}
   <section class="b-movie b-fade">
-    <h3 class="b-scroll"><span class="b-scroll-paper">その一・キャビテーション</span></h3>
+    <h3 class="b-scroll"><span class="b-scroll-paper">{{ v.number_label }}・{{ v.title }}</span></h3>
     <div class="b-youtube">
       <iframe
-        src="https://www.youtube.com/embed/zlLoVV1OiSQ?loop=1&playlist=zlLoVV1OiSQ"
-        title="初心者向け解説動画"
+        src="https://www.youtube.com/embed/{{ v.video_id }}?loop=1&playlist={{ v.video_id }}"
+        title="{{ v.title }}"
         frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         referrerpolicy="strict-origin-when-cross-origin"
         allowfullscreen>
       </iframe>
     </div>
-    <p class="b-movie-desc">
-      キャビテーションとは、プロペラが水をうまくつかめずに空回りし、ボートが急激に失速してしまう現象です。
-      他艇の引き波に乗ったときや、無理にハンドルを切ったときに起こりやすく、ターンの勝負どころで一気に順位を落とす原因になります。
-      この動画では、1マークで白が赤を弾いて逃げる後ろで、黒がキャビテーションを起こして後退しています。
-    </p>
+    {% if v.description %}<p class="b-movie-desc">{{ v.description|linebreaksbr }}</p>{% endif %}
   </section>
-
-  <section class="b-movie b-fade">
-    <h3 class="b-scroll"><span class="b-scroll-paper">その二・＊＊</span></h3>
-    <div class="b-youtube">
-      <iframe
-        src="https://www.youtube.com/embed/K099cbgpw7k?loop=1&playlist=K099cbgpw7k"
-        title="その二"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
-    </div>
-    <p class="b-movie-desc">
-      ＊＊
-    </p>
-  </section>
+  {% empty %}
+  <p class="b-movie-desc" style="text-align:center;">動画は準備中です。</p>
+  {% endfor %}
 
 </div>
 {% endblock %}

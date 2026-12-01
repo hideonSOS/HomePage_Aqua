@@ -226,3 +226,61 @@ def excel_import(request):
         return render(request, 'input_page/excel_import.html', {'saved': saved})
 
     return render(request, 'input_page/excel_import.html', {})
+
+
+# ── 初心者コーナー 動画登録 ──────────────────────────────────────────
+from .models import BeginnerVideo, extract_youtube_id
+
+
+@login_required(login_url='/input_page/login/')
+def beginner_video_manage(request):
+    error = ''
+    edit_obj = None
+    edit_pk = request.GET.get('edit')
+    if edit_pk:
+        edit_obj = BeginnerVideo.objects.filter(pk=edit_pk).first()
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        pk = request.POST.get('pk')
+        obj = BeginnerVideo.objects.filter(pk=pk).first() if pk else None
+
+        if action == 'save':
+            title = request.POST.get('title', '').strip()
+            description = request.POST.get('description', '').strip()
+            video_id = extract_youtube_id(request.POST.get('video_id', ''))
+            try:
+                order = int(request.POST.get('order') or 0)
+            except ValueError:
+                order = 0
+            if not title or not video_id:
+                error = 'タイトルと、正しいYouTubeのURLまたはIDを入力してください。'
+                edit_obj = obj
+            else:
+                if obj is None:
+                    obj = BeginnerVideo()
+                obj.title = title
+                obj.description = description
+                obj.video_id = video_id
+                obj.order = order
+                obj.save()
+                return redirect('input_page:beginner_video_manage')
+
+        elif action == 'toggle' and obj:
+            obj.is_active = not obj.is_active
+            obj.save()
+            return redirect('input_page:beginner_video_manage')
+
+        elif action == 'delete' and obj:
+            obj.delete()
+            return redirect('input_page:beginner_video_manage')
+
+    videos = BeginnerVideo.objects.all()
+    next_order = (max([v.order for v in videos], default=0) + 10)
+    return render(request, 'input_page/beginner_video.html', {
+        'videos': videos,
+        'edit_obj': edit_obj,
+        'next_order': next_order,
+        'error': error,
+        'form_data': request.POST if error else None,
+    })

@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Schedule, SlideImage, YouTubeLive
+from .models import Schedule, SlideImage, YouTubeLive, BeginnerVideo
 
 @admin.register(Schedule)
 class ScheduleAdmin(admin.ModelAdmin):
@@ -20,3 +20,9 @@ class SlideImageAdmin(admin.ModelAdmin):
     list_display_links = ('id',)
     # 一覧画面のまま編集できる項目（順序の入れ替えに便利）
     list_editable = ('order',)
+
+
+@admin.register(BeginnerVideo)
+class BeginnerVideoAdmin(admin.ModelAdmin):
+    list_display  = ('id', 'order', 'title', 'video_id', 'is_active', 'updated_at')
+    list_editable = ('order', 'is_active')

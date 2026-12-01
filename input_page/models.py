@@ -125,3 +125,45 @@ class Blog(models.Model):
         verbose_name = "ブログ投稿"
         verbose_name_plural = "ブログ投稿一覧"
         ordering = ['-id']  # 新しい投稿が上にくるように設定
+
+# ── 初心者コーナー 動画 ─────────────────────────────────────────
+import re as _re
+
+_YT_ID_RE = _re.compile(r'(?:youtu\.be/|[?&]v=|/embed/|/shorts/|/live/)([A-Za-z0-9_-]{11})')
+_KANJI = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+
+
+def extract_youtube_id(value):
+    """YouTubeのURLまたはIDから11桁のVideo IDを取り出す。取れなければ空文字。"""
+    value = (value or '').strip()
+    if _re.fullmatch(r'[A-Za-z0-9_-]{11}', value):
+        return value
+    m = _YT_ID_RE.search(value)
+    return m.group(1) if m else ''
+
+
+def kanji_number(n):
+    """1→一, 10→十, 12→十二, 20→二十 （99まで）"""
+    if n < 10:
+        return _KANJI[n]
+    tens, ones = divmod(n, 10)
+    return ('' if tens == 1 else _KANJI[tens]) + '十' + ('' if ones == 0 else _KANJI[ones])
+
+
+class BeginnerVideo(models.Model):
+    title       = models.CharField("タイトル", max_length=60,
+                                   help_text="「その一・」は自動で付きます")
+    description = models.TextField("説明文", blank=True)
+    video_id    = models.CharField("YouTube Video ID", max_length=20)
+    order       = models.PositiveIntegerField("表示順", default=0,
+                                              help_text="小さい順に上から表示")
+    is_active   = models.BooleanField("表示する", default=True)
+    updated_at  = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "初心者コーナー動画"
+        verbose_name_plural = "初心者コーナー動画一覧"
+        ordering = ['order', 'id']
+
+    def __str__(self):
+        return self.title
