@@ -15,19 +15,35 @@ SMALL_MAX_SIDE = 800      # PC・通常画面向け（表示枠370px × 約2倍�
 JPEG_QUALITY = 88
 
 
-def build_display_image(src_file, max_side=DISPLAY_MAX_SIDE, suffix='display'):
-    """ImageFieldFile を受け取り、表示用JPEGの (ファイル名, ContentFile) を返す。"""
+def _load_image(src_file):
+    """元画像を読み込んでPIL画像を返す。
+    アップロード直後(未保存)のファイルは閉じずに先頭へ戻す。
+    ※閉じると、その後Djangoが元画像を保存するときに
+      "I/O operation on closed file" になるため。"""
+    was_closed = getattr(src_file, 'closed', True)
     src_file.open('rb')
     try:
+        src_file.seek(0)
         with Image.open(src_file) as im:
-            im = ImageOps.exif_transpose(im)          # スマホの回転情報を反映
+            im = ImageOps.exif_transpose(im)
             if im.mode not in ('RGB', 'L'):
                 im = im.convert('RGB')
-            im.thumbnail((max_side, max_side), Image.LANCZOS)
-            buf = io.BytesIO()
-            im.save(buf, format='JPEG', quality=JPEG_QUALITY, optimize=True, progressive=True)
+            im.load()
+            img = im.copy()
     finally:
-        src_file.close()
+        if was_closed:
+            src_file.close()
+        else:
+            src_file.seek(0)
+    return img
+
+
+def build_display_image(src_file, max_side=DISPLAY_MAX_SIDE, suffix='display'):
+    """ImageFieldFile を受け取り、表示用JPEGの (ファイル名, ContentFile) を返す。"""
+    im = _load_image(src_file)                       # スマホの回転情報も反映
+    im.thumbnail((max_side, max_side), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, format='JPEG', quality=JPEG_QUALITY, optimize=True, progressive=True)
     base = os.path.splitext(os.path.basename(src_file.name))[0]
     return f'{base}_{suffix}.jpg', ContentFile(buf.getvalue())
 
@@ -39,16 +55,7 @@ VARIANT_WIDTHS = (400, 600, 800, 1200, 1600)
 def build_width_variants(src_file, widths=VARIANT_WIDTHS):
     """元画像から幅ごとの縮小JPEGを作る。[(実幅, ファイル名, ContentFile), ...] を返す。
     元画像より大きい幅は作らない（拡大しない）。"""
-    src_file.open('rb')
-    try:
-        with Image.open(src_file) as im:
-            im = ImageOps.exif_transpose(im)
-            if im.mode not in ('RGB', 'L'):
-                im = im.convert('RGB')
-            im.load()
-            base_img = im.copy()
-    finally:
-        src_file.close()
+    base_img = _load_image(src_file)
     base = os.path.splitext(os.path.basename(src_file.name))[0]
     ow, oh = base_img.size
     results = []
