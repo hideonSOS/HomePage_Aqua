@@ -27,17 +27,47 @@ def is_bot(request):
     return (not ua) or bool(BOT_UA_RE.search(ua))
 
 
+# 同じブラウザが同じページを再度開いても数えない時間（秒）
+DEDUP_SECONDS = 180
+
+
 class AccessLogMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response
 
     def __call__(self, request):
+        cookie_name = None
         # 人がブラウザで開いたページ表示（GET）だけを数える
         if request.method == 'GET' and not is_bot(request):
             category = self._get_category(request.path)
             if category:
-                AccessLog.objects.create(page=category)
-        return self.get_response(request)
+                # ページごとの目印Cookie（例: al_seen_3）。3分以内に同じページを
+                # 開いた場合は目印が残っているので数えない。
+                cookie_name = f"al_seen_{self._category_index(category)}"
+                if cookie_name in request.COOKIES:
+                    cookie_name = None
+                else:
+                    AccessLog.objects.create(page=category)
+
+        response = self.get_response(request)
+
+        if cookie_name:
+            response.set_cookie(
+                cookie_name, '1',
+                max_age=DEDUP_SECONDS,
+                httponly=True,
+                samesite='Lax',
+            )
+        return response
+
+    @staticmethod
+    def _category_index(category):
+        if category == 'ホーム':
+            return 0
+        for i, (_, name) in enumerate(CATEGORY_MAP, start=1):
+            if name == category:
+                return i
+        return 99
 
     def _get_category(self, path):
         if path == '/':

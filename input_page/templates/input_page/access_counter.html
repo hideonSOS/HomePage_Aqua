@@ -40,6 +40,18 @@
   .page-table tr:nth-child(even) {
     background-color: #fafafa;
   }
+  .count-note {
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: #f5f7ff;
+    border-left: 4px solid #3949ab;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.8;
+  }
+  .count-note strong { color: #1a237e; }
+  .count-note ul { margin: 6px 0 0; padding-left: 1.2em; }
 
   /* タブレット (〜 768px) */
   @media (max-width: 768px) {
@@ -89,4 +101,14 @@
       {% endfor %}
     </tbody>
   </table>
+
+  <div class="count-note">
+    <strong>※ アクセス数のカウント方法</strong>
+    <ul>
+      <li>一般の方がブラウザでページを開いた回数を数えています。</li>
+      <li><strong>同じブラウザで同じページを3分以内に開き直した場合は加算しません</strong>（ページごとに判定。3分経過後に開くと再度1回と数えます）。</li>
+      <li>検索エンジンなどのボット、開発者ページ（このページを含む）は数えません。</li>
+      <li>判定はブラウザのCookieで行うため、別の端末・別のブラウザ・シークレットモード・Cookieを無効にしている場合は、同じ人でも別々に数えられます。</li>
+    </ul>
+  </div>
 {% endblock %}
