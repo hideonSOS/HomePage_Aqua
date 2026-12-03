@@ -12,3 +12,6 @@ myproject/db.sqlite3
 
 # Ignore runtime data (managed via admin screen)
 ticker_notice.txt
+
+# 閲覧数リセット時のバックアップ
+accesslog_backup_*.csv
